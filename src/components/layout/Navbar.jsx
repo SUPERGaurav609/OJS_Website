@@ -20,9 +20,8 @@ const Navbar = () => {
         <div className="flex justify-between h-28 items-center gap-2">
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center">
-            <Link to="/" className="flex items-center gap-3">
+            <Link to="/" className="flex items-center">
               <img src={logo} alt="Praxis Logo" className="h-[100px] object-contain py-1" />
-              <span className="hidden lg:block text-xs font-semibold text-light-text">Multidisciplinary Social Science Journal</span>
             </Link>
           </div>
 
