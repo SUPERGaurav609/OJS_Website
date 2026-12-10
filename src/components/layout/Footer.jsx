@@ -17,7 +17,7 @@ const Footer = () => {
             <p className="text-white/90 font-medium leading-relaxed text-sm">
               A publication by Srishti Social Research Foundation (SSRF)
             </p>
-            <p className="text-white/70 text-sm font-medium">Multidisciplinary Social Science Journal</p>
+            <p className="text-white/70 text-sm font-medium">Multidisciplinary Journal</p>
             <div className="space-y-1 text-xs text-white/75 mt-2 pt-2 border-t border-white/10">
               <p><span className="text-accent font-semibold">e-ISSN</span> | Established in 2026 | Format: Online</p>
               <p className="text-gray-400">An online refereed Journal (peer reviewed Journal)</p>
