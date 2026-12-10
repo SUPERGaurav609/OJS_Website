@@ -15,7 +15,7 @@ const TopBar = () => {
     <div className="bg-primary text-white text-xs py-1.5 hidden md:block">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
         <div className="flex items-center gap-4">
-          <span className="font-semibold text-white text-xs">Multidisciplinary Social Science Journal</span>
+          <span className="font-semibold text-white text-xs">Multidisciplinary Journal</span>
           <a href="mailto:editor@praxis.org.in" className="flex items-center gap-1 group hover:text-blue-200 transition-colors">
             <FaEnvelope className="text-blue-300 text-xs" />
             <span>editor@praxis.org.in</span>
