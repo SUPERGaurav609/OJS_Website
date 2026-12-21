@@ -2,12 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { FaEnvelope, FaPhoneAlt, FaFacebook, FaLinkedin, FaInstagram } from 'react-icons/fa';
 
 const TopBar = () => {
-  const [issn, setIssn] = useState('');
+  const [issn, setIssn] = useState('2839-9226');
 
   useEffect(() => {
     fetch(`${import.meta.env.VITE_API_URL}/settings/public`)
       .then(res => res.json())
-      .then(data => setIssn(data.issn || ''))
+      .then(data => {
+        if (data.issn) setIssn(data.issn);
+      })
       .catch(() => {});
   }, []);
 

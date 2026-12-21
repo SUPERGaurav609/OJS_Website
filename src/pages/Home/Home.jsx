@@ -215,7 +215,7 @@ const Home = () => {
   const [reviews, setReviews] = useState([]);
   const [journals, setJournals] = useState([]);
   const [announcements, setAnnouncements] = useState([]);
-  const [issn, setIssn] = useState('');
+  const [issn, setIssn] = useState('2839-9226');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
