@@ -11,12 +11,7 @@ import { useState, useEffect } from 'react';
 import { features, steps } from '../../data/dummyData';
 import { FaLaptopCode, FaCogs, FaStethoscope, FaChartLine, FaBookReader, FaBalanceScale, FaGavel, FaPalette, FaDownload, FaEye, FaArrowRight, FaMapMarkerAlt, FaEnvelope, FaPhoneAlt, FaUserCheck, FaLockOpen, FaLink, FaShippingFast, FaGlobe, FaShieldAlt, FaBook, FaFileAlt, FaChalkboardTeacher, FaUniversity, FaUsers, FaNewspaper, FaPenAlt, FaAward, FaStar, FaCheckCircle, FaFlask, FaAtom } from 'react-icons/fa';
 
-const getFileUrl = (path) => {
-  if (!path) return '';
-  if (path.startsWith('http://') || path.startsWith('https://')) return path;
-  const baseUrl = (import.meta.env.VITE_API_URL || 'https://api.praxis.org.in/api').replace(/\/api\/?$/, '');
-  return `${baseUrl}/${path.replace(/\\/g, '/').replace(/^\/+/, '')}`;
-};
+import { getFileUrl } from '../../utils/fileUrl';
 
 const DEFAULT_COVER = "https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&q=80&w=800";
 

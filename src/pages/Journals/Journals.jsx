@@ -18,12 +18,7 @@ const ScrollReveal = ({ children, delay = 0 }) => (
   </motion.div>
 );
 
-const getFileUrl = (path) => {
-  if (!path) return '';
-  if (path.startsWith('http://') || path.startsWith('https://')) return path;
-  const baseUrl = (import.meta.env.VITE_API_URL || 'https://api.praxis.org.in/api').replace(/\/api\/?$/, '');
-  return `${baseUrl}/${path.replace(/\\/g, '/').replace(/^\/+/, '')}`;
-};
+import { getFileUrl } from '../../utils/fileUrl';
 
 const cleanVolNumber = (val) => {
   if (!val || val === '-') return '';

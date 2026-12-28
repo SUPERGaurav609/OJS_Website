@@ -7,12 +7,7 @@ import {
   FaBookOpen, FaGlobeAmericas, FaEye
 } from 'react-icons/fa';
 
-const getFileUrl = (path) => {
-  if (!path) return '';
-  if (path.startsWith('http://') || path.startsWith('https://')) return path;
-  const baseUrl = (import.meta.env.VITE_API_URL || 'https://api.praxis.org.in/api').replace(/\/api\/?$/, '');
-  return `${baseUrl}/${path.replace(/\\/g, '/').replace(/^\/+/, '')}`;
-};
+import { getFileUrl } from '../../utils/fileUrl';
 
 const DEFAULT_COVER = "https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&q=80&w=800";
 
@@ -51,6 +46,73 @@ const JournalDetails = () => {
     };
     fetchJournalDetails();
   }, [id]);
+
+  useEffect(() => {
+    if (!journal) return;
+    const journalTitle = 'Praxis Journal of Society, Behaviour and Institutional Studies';
+    const prevTitle = document.title;
+    document.title = `${journal.title} | ${journalTitle}`;
+
+    const authors = [];
+    const primaryAuthor = journal.primaryAuthorName || journal.primaryAuthorId?.name;
+    if (primaryAuthor && String(primaryAuthor).trim()) authors.push(String(primaryAuthor).trim());
+    if (journal.coAuthors && String(journal.coAuthors).trim()) {
+      String(journal.coAuthors)
+        .split(/[,;]/)
+        .map((a) => a.trim())
+        .filter(Boolean)
+        .forEach((a) => authors.push(a));
+    }
+
+    const dateSource = journal.publishDate || journal.createdAt || journal.updatedAt;
+    let pubDate = '';
+    if (dateSource) {
+      const d = new Date(dateSource);
+      if (!Number.isNaN(d.getTime())) {
+        const y = journal.publicationYear ? String(journal.publicationYear).trim() : d.getUTCFullYear();
+        const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+        const day = String(d.getUTCDate()).padStart(2, '0');
+        pubDate = `${y}/${m}/${day}`;
+      }
+    }
+
+    const vol = journal.volume && journal.volume !== '-' ? String(journal.volume).replace(/^(vol(ume)?\.?\s*)/i, '').trim() : '1';
+    const iss = journal.issue && journal.issue !== '-' ? String(journal.issue).replace(/^(iss(ue)?\.?\s*)/i, '').trim() : '1';
+    const rawPdfUrl = getFileUrl(journal.mainFilePath);
+    const pdfUrl = rawPdfUrl
+      ? (rawPdfUrl.startsWith('http') ? rawPdfUrl : `${window.location.origin}${rawPdfUrl}`)
+      : '';
+
+    const tags = [
+      ['citation_journal_title', journalTitle],
+      ['citation_issn', '2839-9226'],
+      ['DC.Identifier.ISSN', '2839-9226'],
+      ['citation_title', journal.title || ''],
+      ['DC.Title', journal.title || ''],
+      ...authors.map((a) => ['citation_author', a]),
+      ...authors.map((a) => ['DC.Creator', a]),
+      ...(pubDate ? [['citation_publication_date', pubDate]] : []),
+      ['citation_volume', vol || '1'],
+      ['citation_issue', iss || '1'],
+      ...(pdfUrl ? [['citation_pdf_url', pdfUrl]] : []),
+      ['citation_abstract_html_url', window.location.href],
+      ...(journal.doi && journal.doi !== '-' ? [['citation_doi', journal.doi]] : []),
+    ];
+
+    const createdNodes = tags.map(([name, content]) => {
+      const meta = document.createElement('meta');
+      meta.setAttribute('name', name);
+      meta.setAttribute('content', content);
+      meta.setAttribute('data-citation-meta', 'true');
+      document.head.appendChild(meta);
+      return meta;
+    });
+
+    return () => {
+      document.title = prevTitle;
+      createdNodes.forEach((node) => node.remove());
+    };
+  }, [journal]);
 
   if (loading) {
     return (

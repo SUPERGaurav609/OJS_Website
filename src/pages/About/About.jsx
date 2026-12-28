@@ -50,7 +50,7 @@ const About = () => {
     features: [
       { title: 'Peer Reviewed', icon: 'FaUsers' },
       { title: 'Open Access', icon: 'FaGlobeAmericas' },
-      { title: 'DOI Support', icon: 'FaFileAlt' },
+      { title: 'Citation Metadata', icon: 'FaFileAlt' },
       { title: 'Fast Review Process', icon: 'FaBolt' },
       { title: 'International Standards', icon: 'FaAward' },
       { title: 'Easy Submission', icon: 'FaBookOpen' },
@@ -438,11 +438,11 @@ const About = () => {
             <ScrollReveal direction="left">
               <div>
                 <span className="text-accent font-extrabold tracking-widest uppercase text-xs mb-2 block">Global Reach</span>
-                <h2 className="text-3xl font-extrabold font-poppins text-text mb-6">Indexing & DOI</h2>
+                <h2 className="text-3xl font-extrabold font-poppins text-text mb-6">Indexing &amp; Metadata</h2>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="bg-gray-50 p-6 rounded-xl border border-gray-100 text-center flex flex-col items-center gap-3">
                     <div className="p-3 bg-white rounded-full shadow-sm text-primary"><FaFileAlt size={24} /></div>
-                    <span className="font-bold text-sm">DOI Available</span>
+                    <span className="font-bold text-sm">Google Scholar Ready</span>
                   </div>
                   <div className="bg-gray-50 p-6 rounded-xl border border-gray-100 text-center flex flex-col items-center gap-3">
                     <div className="p-3 bg-white rounded-full shadow-sm text-accent"><FaBookOpen size={24} /></div>

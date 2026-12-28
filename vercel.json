@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/uploads/:path*",
+      "destination": "https://api.praxis.org.in/uploads/:path*"
+    },
+    {
+      "source": "/journals/:id",
+      "destination": "/api/journal-meta?id=:id"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

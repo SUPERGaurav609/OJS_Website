@@ -246,15 +246,15 @@ export const announcements = [
 export const features = [
   { id: 1, title: 'Peer Reviewed', description: 'Rigorous double-blind peer review process.', icon: 'FaUserCheck' },
   { id: 2, title: 'Open Access', description: 'Free and unrestricted access to all published articles.', icon: 'FaLockOpen' },
-  { id: 3, title: 'DOI Support', description: 'Every published article gets a unique DOI via Crossref.', icon: 'FaLink' },
+  { id: 3, title: 'Open Access Indexing', description: 'Structured citation metadata for academic indexing.', icon: 'FaLink' },
   { id: 4, title: 'Fast Publication', description: 'Rapid review and publication within 30 days.', icon: 'FaShippingFast' },
   { id: 5, title: 'Global Reach', description: 'Indexed in major databases for worldwide visibility.', icon: 'FaGlobe' },
-  { id: 6, title: 'Secure Publication', description: 'Long-term archiving and secure hosting of your work.', icon: 'FaShieldAlt' },
+  { id: 6, title: 'Secure Publication', description: 'Reliable hosting and open access availability of your published work.', icon: 'FaShieldAlt' },
 ];
 
 export const steps = [
   { id: 1, title: 'Prepare Manuscript', description: 'Follow our formatting guidelines strictly.' },
   { id: 2, title: 'Submit Paper', description: 'Upload your paper via our online submission system.' },
   { id: 3, title: 'Peer Review', description: 'Undergo a thorough double-blind review.' },
-  { id: 4, title: 'Publication', description: 'Get published and assigned a DOI.' },
+  { id: 4, title: 'Publication', description: 'Get published online with full citation metadata.' },
 ];

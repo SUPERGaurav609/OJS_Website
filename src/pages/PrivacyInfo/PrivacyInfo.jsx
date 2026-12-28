@@ -165,8 +165,8 @@ const PrivacyInfo = () => {
             </div>
             <h2 className="text-xl font-bold text-text mb-2">Privacy Concerns?</h2>
             <p className="text-light-text mb-6">If you have any questions about this Privacy Policy or our data handling practices, please contact our Data Protection Officer.</p>
-            <a href="mailto:privacy@example.com" className="inline-block bg-white text-primary font-bold py-2.5 px-6 rounded-lg border border-primary/20 hover:bg-primary hover:text-white transition-all shadow-sm">
-              privacy@example.com
+            <a href="mailto:editor@praxis.org.in" className="inline-block bg-white text-primary font-bold py-2.5 px-6 rounded-lg border border-primary/20 hover:bg-primary hover:text-white transition-all shadow-sm">
+              editor@praxis.org.in
             </a>
           </div>
         </ScrollReveal>
